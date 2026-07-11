@@ -1,0 +1,500 @@
+<style>
+  :root {
+    --plane: #f3f2ee;
+    --surface: #ffffff;
+    --surface-2: #faf9f6;
+    --ink: #18160f;
+    --ink-2: #5b574d;
+    --muted: #8d887d;
+    --hair: #e6e4dc;
+    --hair-strong: #d6d3c8;
+    --accent: #e0512b;
+    --accent-soft: #fbeae3;
+    --blue: #2a6fd6;
+    --blue-soft: #e4eefb;
+    --amber: #e09400;
+    --good: #0f9a26;
+    --violet: #5546ad;
+    --shadow: 0 1px 2px rgba(24,22,15,.04), 0 6px 20px rgba(24,22,15,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --plane: #0d0d0b;
+      --surface: #19180f;
+      --surface-2: #201f14;
+      --ink: #f5f3ec;
+      --ink-2: #c2bdb0;
+      --muted: #8d887d;
+      --hair: #2b2a20;
+      --hair-strong: #3a3829;
+      --accent: #f26a41;
+      --accent-soft: #35180f;
+      --blue: #4b93ec;
+      --blue-soft: #12233c;
+      --amber: #d99a1a;
+      --good: #2bb43f;
+      --violet: #9085e9;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="light"] {
+    --plane: #f3f2ee; --surface: #ffffff; --surface-2: #faf9f6;
+    --ink: #18160f; --ink-2: #5b574d; --muted: #8d887d;
+    --hair: #e6e4dc; --hair-strong: #d6d3c8;
+    --accent: #e0512b; --accent-soft: #fbeae3; --blue: #2a6fd6; --blue-soft: #e4eefb;
+    --amber: #e09400; --good: #0f9a26; --violet: #5546ad;
+    --shadow: 0 1px 2px rgba(24,22,15,.04), 0 6px 20px rgba(24,22,15,.05);
+  }
+  :root[data-theme="dark"] {
+    --plane: #0d0d0b; --surface: #19180f; --surface-2: #201f14;
+    --ink: #f5f3ec; --ink-2: #c2bdb0; --muted: #8d887d;
+    --hair: #2b2a20; --hair-strong: #3a3829;
+    --accent: #f26a41; --accent-soft: #35180f; --blue: #4b93ec; --blue-soft: #12233c;
+    --amber: #d99a1a; --good: #2bb43f; --violet: #9085e9;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; }
+  .wrap {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, system-ui, sans-serif;
+    background: var(--plane);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    padding: clamp(20px, 5vw, 64px) clamp(14px, 4vw, 40px) 80px;
+    display: flex;
+    justify-content: center;
+  }
+  .col { width: 100%; max-width: 960px; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* ---- header ---- */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--accent); border-radius: 2px; }
+  h1 {
+    font-size: clamp(28px, 6vw, 46px); line-height: 1.15; margin: 0 0 16px;
+    font-weight: 800; letter-spacing: -.01em; text-wrap: balance;
+  }
+  .lede { font-size: clamp(15px, 2.4vw, 18px); color: var(--ink-2); margin: 0; max-width: 62ch; }
+  .lede b { color: var(--ink); font-weight: 700; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; font-size: 13px; color: var(--muted); }
+  .meta-row span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--hair-strong); }
+
+  hr.rule { border: 0; height: 1px; background: var(--hair); margin: 40px 0; }
+
+  /* ---- section ---- */
+  section { margin-top: 52px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+  .sec-no { font-size: 13px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: .05em; }
+  h2 { font-size: clamp(20px, 3.5vw, 26px); margin: 0; font-weight: 800; letter-spacing: -.01em; }
+  .sec-sub { color: var(--ink-2); font-size: 14.5px; margin: 8px 0 24px; max-width: 64ch; }
+
+  /* ---- KPI ---- */
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 560px){ .kpi-grid { grid-template-columns: repeat(2,1fr); } }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--hair); border-radius: 14px;
+    padding: 18px 18px 16px; box-shadow: var(--shadow);
+  }
+  .kpi .label { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+  .kpi .val { font-size: clamp(24px, 4.5vw, 32px); font-weight: 800; letter-spacing: -.02em; margin-top: 6px; line-height: 1; }
+  .kpi .val small { font-size: 15px; font-weight: 700; color: var(--ink-2); margin-left: 2px; }
+  .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 7px; }
+
+  /* ---- ranking bars ---- */
+  .rank { display: flex; flex-direction: column; gap: 2px; }
+  .rk {
+    display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: center;
+    padding: 12px 4px; border-bottom: 1px solid var(--hair);
+  }
+  .rk:last-child { border-bottom: 0; }
+  .rk .pos { font-size: 15px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+  .rk.top .pos { color: var(--accent); }
+  .rk .body { min-width: 0; }
+  .rk .title { font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rk .barline { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+  .track { flex: 1; height: 9px; background: var(--surface-2); border: 1px solid var(--hair); border-radius: 6px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 6px 3px 3px 6px; background: var(--blue); }
+  .rk.top .fill { background: var(--accent); }
+  .rk .vv { font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rk .vv small { font-weight: 600; color: var(--muted); font-size: 11px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { font-size: 11.5px; color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--hair); border-radius: 999px; padding: 2px 9px; font-variant-numeric: tabular-nums; }
+  .chip b { color: var(--ink); font-weight: 700; }
+
+  /* ---- correlation chart ---- */
+  .panel { background: var(--surface); border: 1px solid var(--hair); border-radius: 16px; padding: clamp(16px,3vw,26px); box-shadow: var(--shadow); }
+  .corr { display: flex; flex-direction: column; gap: 11px; }
+  .crow { display: grid; grid-template-columns: 118px 1fr 52px; gap: 12px; align-items: center; }
+  .crow .cl { font-size: 13.5px; font-weight: 600; text-align: right; }
+  .crow .ct { position: relative; height: 22px; background: var(--surface-2); border-radius: 6px; border: 1px solid var(--hair); }
+  .zero { position: absolute; top: -4px; bottom: -4px; width: 1px; background: var(--hair-strong); }
+  .cbar { position: absolute; top: 3px; bottom: 3px; border-radius: 3px; }
+  .crow .cv { font-size: 13.5px; font-weight: 800; text-align: left; font-variant-numeric: tabular-nums; }
+  .lgd { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; font-size: 12.5px; color: var(--ink-2); }
+  .lgd span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+  /* ---- callouts ---- */
+  .cards2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+  @media (max-width: 620px){ .cards2 { grid-template-columns: 1fr; } }
+  .fcard { border: 1px solid var(--hair); border-radius: 14px; padding: 18px 20px; background: var(--surface); box-shadow: var(--shadow); }
+  .fcard .tag { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .fcard.key .tag { color: var(--accent); }
+  .fcard.diff .tag { color: var(--blue); }
+  .fcard h3 { margin: 8px 0 6px; font-size: 19px; font-weight: 800; }
+  .fcard p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+  .fcard .big { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+  .fcard .big small { font-size: 14px; color: var(--ink-2); font-weight: 700; }
+
+  /* ---- rate table ---- */
+  .rtable { display: flex; flex-direction: column; }
+  .rt-head, .rtr { display: grid; grid-template-columns: 1.4fr 1fr 1fr 0.9fr; gap: 10px; align-items: center; padding: 11px 6px; }
+  .rt-head { font-size: 11.5px; color: var(--muted); font-weight: 700; letter-spacing: .04em; border-bottom: 1px solid var(--hair-strong); text-transform: uppercase; }
+  .rt-head span:not(:first-child), .rtr span:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+  .rtr { border-bottom: 1px solid var(--hair); font-size: 14px; }
+  .rtr:last-child { border-bottom: 0; }
+  .rtr .name { font-weight: 700; }
+  .mult { font-weight: 800; }
+  .mult.up { color: var(--good); }
+  .mult.down { color: var(--accent); }
+  .mult.flat { color: var(--muted); }
+
+  /* ---- length chart ---- */
+  .lenchart { display: flex; align-items: flex-end; gap: clamp(6px,2vw,16px); height: 240px; padding: 0 4px; margin-top: 6px; border-bottom: 2px solid var(--hair-strong); }
+  .lcol { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 8px; }
+  .lcol .lv { font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .lbar { width: 100%; max-width: 74px; border-radius: 7px 7px 0 0; background: var(--blue); position: relative; transition: none; }
+  .lcol.peak .lbar { background: var(--accent); }
+  .lcol.valley .lbar { background: var(--hair-strong); }
+  .lcol.peak .lv { color: var(--accent); }
+  .lx { display: flex; gap: clamp(6px,2vw,16px); padding: 10px 4px 0; }
+  .lxc { flex: 1; text-align: center; }
+  .lxc .lab { font-size: 12.5px; font-weight: 700; }
+  .lxc .n { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .peak-badge { display:inline-block; font-size: 10px; font-weight: 800; color: #fff; background: var(--accent); border-radius: 999px; padding: 1px 7px; letter-spacing:.03em; }
+
+  /* ---- takeaways ---- */
+  .tk { display: flex; flex-direction: column; gap: 14px; }
+  .tkr { display: grid; grid-template-columns: 30px 1fr; gap: 14px; align-items: start; padding: 16px 18px; background: var(--surface); border: 1px solid var(--hair); border-left: 3px solid var(--accent); border-radius: 12px; box-shadow: var(--shadow); }
+  .tkr .ic { font-size: 18px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .tkr h4 { margin: 0 0 4px; font-size: 15.5px; font-weight: 800; }
+  .tkr p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+  .tkr p b { color: var(--ink); }
+
+  footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--hair); font-size: 12px; color: var(--muted); }
+  footer p { margin: 4px 0; }
+
+  .hl { background: linear-gradient(transparent 62%, var(--accent-soft) 62%); padding: 0 2px; font-weight: 700; color: var(--ink); }
+</style>
+
+<div class="wrap">
+<div class="col">
+
+  <header>
+    <div class="eyebrow">だいちマン ・ YouTube Shorts 分析</div>
+    <h1>2026年6月 チャンネルパフォーマンス レポート</h1>
+    <p class="lede">6月は<b>76本</b>の動画で<b>合計6,816万回</b>再生。数字を分解すると「伸びの正体」がはっきり見えました。結論から言うと、伸びの温度計は<span class="hl">いいね数</span>、当たりを見分ける決め手は<span class="hl">登録率</span>、そして尺は<span class="hl">20〜30秒</span>と<span class="hl">45〜60秒</span>の“二山”です。</p>
+    <div class="meta-row">
+      <span><span class="dot"></span>集計期間 2026/06/01 – 07/01</span>
+      <span><span class="dot"></span>対象 公開76本（うち6月公開60本）</span>
+      <span><span class="dot"></span>指標 YouTube アナリティクス</span>
+    </div>
+  </header>
+
+  <hr class="rule">
+
+  <!-- 1. KPI -->
+  <section id="kpi">
+    <div class="sec-head"><span class="sec-no">01</span><h2>6月のサマリー</h2></div>
+    <p class="sec-sub">チャンネル全体の6月の合計値。再生時間はShortsの高い周回率（維持率100%超）に支えられています。</p>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="label">総再生回数</div><div class="val num">6,816<small>万回</small></div><div class="sub">68,156,261 回</div></div>
+      <div class="kpi"><div class="label">総再生時間</div><div class="val num">33.0<small>万時間</small></div><div class="sub">329,915 時間</div></div>
+      <div class="kpi"><div class="label">高評価（いいね）</div><div class="val num">59.8<small>万</small></div><div class="sub">598,074 件</div></div>
+      <div class="kpi"><div class="label">コメント</div><div class="val num">3,315</div><div class="sub">件</div></div>
+      <div class="kpi"><div class="label">共有</div><div class="val num">6,572</div><div class="sub">件</div></div>
+      <div class="kpi"><div class="label">チャンネル登録</div><div class="val num">+18,864</div><div class="sub">6月の純増（推定）</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Top videos -->
+  <section id="top">
+    <div class="sec-head"><span class="sec-no">02</span><h2>伸びた動画 TOP 10</h2></div>
+    <p class="sec-sub">再生回数ランキング。棒は最大（515万回）を100%とした相対値。1本目の「起こしてもらえなかった人」が飛び抜けています。</p>
+    <div class="panel">
+      <div class="rank">
+
+        <div class="rk top"><div class="pos">1</div><div class="body">
+          <div class="title">起こしてもらえなかった人</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:100%"></div></div><div class="vv num">515<small>万</small></div></div>
+          <div class="chips"><span class="chip">尺 <b>21秒</b></span><span class="chip">維持率 <b>135%</b></span><span class="chip">いいね <b>39,583</b></span><span class="chip">登録 <b>1,344</b></span></div>
+        </div></div>
+
+        <div class="rk"><div class="pos">2</div><div class="body">
+          <div class="title">自己紹介の流れしんどいクラス</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:85.1%"></div></div><div class="vv num">438<small>万</small></div></div>
+          <div class="chips"><span class="chip">尺 <b>60秒</b></span><span class="chip">維持率 <b>93%</b></span><span class="chip">いいね <b>50,276</b></span><span class="chip">登録 <b>807</b></span></div>
+        </div></div>
+
+        <div class="rk"><div class="pos">3</div><div class="body">
+          <div class="title">きのこ派が訳分からん追い上げで勝った世界線</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:83.5%"></div></div><div class="vv num">430<small>万</small></div></div>
+          <div class="chips"><span class="chip">尺 <b>37秒</b></span><span class="chip">維持率 <b>97%</b></span><span class="chip">いいね <b>42,351</b></span><span class="chip">💬 <b>1,001</b></span><span class="chip">共有 <b>1,853</b></span></div>
+        </div></div>
+
+        <div class="rk"><div class="pos">4</div><div class="body">
+          <div class="title">絶対取れない景品 vs 元FBIの母</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:69.4%"></div></div><div class="vv num">357<small>万</small></div></div>
+          <div class="chips"><span class="chip">尺 <b>48秒</b></span><span class="chip">維持率 <b>94%</b></span><span class="chip">いいね <b>36,910</b></span><span class="chip">登録 <b>1,907</b></span></div>
+        </div></div>
+
+        <div class="rk"><div class="pos">5</div><div class="body">
+          <div class="title">おやつの値段部分ばかり質問してくる子供達</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:65.2%"></div></div><div class="vv num">336<small>万</small></div></div>
+          <div class="chips"><span class="chip">尺 <b>49秒</b></span><span class="chip">維持率 <b>94%</b></span><span class="chip">いいね <b>34,324</b></span><span class="chip">登録 <b>2,652</b> 🥇</span></div>
+        </div></div>
+
+        <div class="rk"><div class="pos">6</div><div class="body">
+          <div class="title">絶対に先生を呼びに行かせない奴</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:61.5%"></div></div><div class="vv num">317<small>万</small></div></div>
+          <div class="chips"><span class="chip">尺 <b>20秒</b></span><span class="chip">維持率 <b>128%</b></span><span class="chip">いいね <b>22,728</b></span><span class="chip">登録 <b>1,403</b></span></div>
+        </div></div>
+
+        <div class="rk"><div class="pos">7</div><div class="body">
+          <div class="title">絶対に奢らせたい女 vs 割り勘にしたい男</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:51.2%"></div></div><div class="vv num">264<small>万</small></div></div>
+          <div class="chips"><span class="chip">尺 <b>48秒</b></span><span class="chip">維持率 <b>96%</b></span><span class="chip">いいね <b>46,049</b></span><span class="chip">いいね率 <b>1.75%</b> 🥇</span></div>
+        </div></div>
+
+        <div class="rk"><div class="pos">8</div><div class="body">
+          <div class="title">高額な請求は払う前に確認する</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:40.6%"></div></div><div class="vv num">209<small>万</small></div></div>
+          <div class="chips"><span class="chip">尺 <b>14秒</b></span><span class="chip">維持率 <b>143%</b></span><span class="chip">いいね <b>11,054</b></span></div>
+        </div></div>
+
+        <div class="rk"><div class="pos">9</div><div class="body">
+          <div class="title">私たち別れましょう</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:37.7%"></div></div><div class="vv num">194<small>万</small></div></div>
+          <div class="chips"><span class="chip">尺 <b>12秒</b></span><span class="chip">維持率 <b>159%</b> 🔁</span><span class="chip">いいね <b>8,595</b></span></div>
+        </div></div>
+
+        <div class="rk"><div class="pos">10</div><div class="body">
+          <div class="title">12年家賃滞納してる人。</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:36.9%"></div></div><div class="vv num">190<small>万</small></div></div>
+          <div class="chips"><span class="chip">尺 <b>54秒</b></span><span class="chip">維持率 <b>91%</b></span><span class="chip">いいね <b>15,025</b></span><span class="chip">CTR <b>12.1%</b> 🥇</span></div>
+        </div></div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Which metric predicts hits -->
+  <section id="corr">
+    <div class="sec-head"><span class="sec-no">03</span><h2>「伸び」を決める指標は何か</h2></div>
+    <p class="sec-sub">各指標と再生回数の相関の強さ（スピアマン順位相関 / 全76本）。1.0に近いほど「その指標が高い動画ほど再生数も伸びる」関係が強い。</p>
+    <div class="panel">
+      <div class="corr">
+        <!-- zero at 8% ; scale: 1.0 -> 84% width. neg extends left of zero -->
+        <div class="crow"><div class="cl">いいね数</div><div class="ct"><div class="zero" style="left:8%"></div><div class="cbar" style="left:8%;width:80.6%;background:var(--accent)"></div></div><div class="cv">0.96</div></div>
+        <div class="crow"><div class="cl">登録者数</div><div class="ct"><div class="zero" style="left:8%"></div><div class="cbar" style="left:8%;width:76.4%;background:var(--accent)"></div></div><div class="cv">0.91</div></div>
+        <div class="crow"><div class="cl">共有数</div><div class="ct"><div class="zero" style="left:8%"></div><div class="cbar" style="left:8%;width:72.1%;background:var(--blue)"></div></div><div class="cv">0.86</div></div>
+        <div class="crow"><div class="cl">コメント数</div><div class="ct"><div class="zero" style="left:8%"></div><div class="cbar" style="left:8%;width:68.9%;background:var(--blue)"></div></div><div class="cv">0.82</div></div>
+        <div class="crow"><div class="cl">平均視聴時間</div><div class="ct"><div class="zero" style="left:8%"></div><div class="cbar" style="left:8%;width:22.1%;background:var(--muted)"></div></div><div class="cv">0.26</div></div>
+        <div class="crow"><div class="cl">尺（長さ）</div><div class="ct"><div class="zero" style="left:8%"></div><div class="cbar" style="left:8%;width:16.0%;background:var(--muted)"></div></div><div class="cv">0.19</div></div>
+        <div class="crow"><div class="cl">CTR</div><div class="ct"><div class="zero" style="left:8%"></div><div class="cbar" style="left:8%;width:12.6%;background:var(--muted)"></div></div><div class="cv">0.15</div></div>
+        <div class="crow"><div class="cl">視聴維持率</div><div class="ct"><div class="zero" style="left:8%"></div><div class="cbar" style="left:3%;width:5%;background:var(--hair-strong)"></div></div><div class="cv" style="color:var(--muted)">-0.06</div></div>
+      </div>
+      <div class="lgd">
+        <span><span class="sw" style="background:var(--accent)"></span>最重要（0.9〜）</span>
+        <span><span class="sw" style="background:var(--blue)"></span>強い拡散シグナル（0.8〜）</span>
+        <span><span class="sw" style="background:var(--muted)"></span>弱い相関</span>
+        <span><span class="sw" style="background:var(--hair-strong)"></span>ほぼ無相関</span>
+      </div>
+    </div>
+
+    <div class="cards2">
+      <div class="fcard key">
+        <div class="tag">🌡 伸びの温度計</div>
+        <h3>いいね数</h3>
+        <p>再生回数との連動が<b>相関0.96</b>と最強。動画の“当たり具合”を一目で測るなら、まずここ。再生数を追う前に「いいねが伸びているか」を見るのが最速の判断軸です。</p>
+      </div>
+      <div class="fcard diff">
+        <div class="tag">🎯 当たりを見分ける決め手</div>
+        <h3>登録率（1再生あたりの登録）</h3>
+        <p>TOP10は平均以下の動画に比べて登録率が<span class="big">1.82<small>倍</small></span>。「見て終わり」ではなく<b>ファンを増やす動画</b>かどうかを最も鋭く見分ける指標です。</p>
+      </div>
+    </div>
+
+    <p class="sec-sub" style="margin-top:22px;margin-bottom:0">
+      ⚠️ 注意：<b>いいね数・登録数・共有数・コメント数</b>は「再生が多いほど自然に増える実数」なので相関が高く出ます。“再生の大きさ”の目安にはなりますが、<b>質の見極めには「率」で見る</b>のが正解 → 次のセクションへ。
+    </p>
+  </section>
+
+  <!-- 4. rate comparison -->
+  <section id="rate">
+    <div class="sec-head"><span class="sec-no">04</span><h2>TOP10 は「率」で何が違ったか</h2></div>
+    <p class="sec-sub">再生回数あたりに直した“率”で、TOP10とそれ以外を比較。実数ではなく率で見ると、伸びる動画の本当の個性が出ます。</p>
+    <div class="panel">
+      <div class="rtable">
+        <div class="rt-head"><span>指標（1再生あたり）</span><span>TOP10</span><span>その他</span><span>倍率</span></div>
+        <div class="rtr"><span class="name">登録率</span><span class="num">0.037%</span><span class="num">0.020%</span><span class="mult up num">1.82×</span></div>
+        <div class="rtr"><span class="name">CTR（クリック率）</span><span class="num">6.76%</span><span class="num">5.95%</span><span class="mult up num">1.14×</span></div>
+        <div class="rtr"><span class="name">共有率</span><span class="num">0.010%</span><span class="num">0.010%</span><span class="mult flat num">1.05×</span></div>
+        <div class="rtr"><span class="name">いいね率</span><span class="num">0.92%</span><span class="num">0.90%</span><span class="mult flat num">1.03×</span></div>
+        <div class="rtr"><span class="name">コメント率</span><span class="num">0.005%</span><span class="num">0.006%</span><span class="mult flat num">0.84×</span></div>
+        <div class="rtr"><span class="name">視聴維持率</span><span class="num">113%</span><span class="num">129%</span><span class="mult down num">0.88×</span></div>
+      </div>
+    </div>
+    <p class="sec-sub" style="margin-top:18px;margin-bottom:0">
+      読み解き：<b>いいね率（約0.9%）はどの動画でもほぼ一定</b>＝視聴者の「面白い」反応は安定して取れている。差がつくのは<b>登録率（1.82倍）</b>。一方で<b>視聴維持率はTOP10のほうが低い</b>——短尺の周回（維持率100%超）は伸びと直結せず、むしろ長めの当たり動画は維持率が下がる。<span class="hl">維持率だけを追ってはいけない</span>という重要なサインです。
+    </p>
+  </section>
+
+  <!-- 5. Length -->
+  <section id="len">
+    <div class="sec-head"><span class="sec-no">05</span><h2>どの尺が一番伸びるか</h2></div>
+    <p class="sec-sub">尺（秒）で6グループに分けた再生回数の<b>中央値</b>（外れ値の影響を抑えるため平均でなく中央値）。きれいな“二山”になりました。</p>
+    <div class="panel">
+      <div class="lenchart">
+        <div class="lcol"><div class="lv num">35万</div><div class="lbar" style="height:29%"></div></div>
+        <div class="lcol"><div class="lv num">43万</div><div class="lbar" style="height:35%"></div></div>
+        <div class="lcol"><div class="lv num">40万</div><div class="lbar" style="height:33%"></div></div>
+        <div class="lcol peak"><div class="lv num">122万</div><div class="lbar" style="height:100%"></div></div>
+        <div class="lcol valley"><div class="lv num">29万</div><div class="lbar" style="height:24%"></div></div>
+        <div class="lcol peak"><div class="lv num">101万</div><div class="lbar" style="height:83%"></div></div>
+      </div>
+      <div class="lx">
+        <div class="lxc"><div class="lab">〜10秒</div><div class="n">n=9</div></div>
+        <div class="lxc"><div class="lab">10-15秒</div><div class="n">n=16</div></div>
+        <div class="lxc"><div class="lab">15-20秒</div><div class="n">n=14</div></div>
+        <div class="lxc"><div class="lab">20-30秒</div><div class="n">n=8</div><div class="peak-badge">最高</div></div>
+        <div class="lxc"><div class="lab">30-45秒</div><div class="n">n=9</div></div>
+        <div class="lxc"><div class="lab">45-60秒</div><div class="n">n=20</div><div class="peak-badge">本命</div></div>
+      </div>
+    </div>
+    <div class="cards2">
+      <div class="fcard key">
+        <div class="tag">🏆 中央値トップ</div>
+        <h3>20〜30秒 <span style="font-size:15px;color:var(--ink-2)">／ 中央値 122万回</span></h3>
+        <p>短すぎず長すぎず、オチまで一気に見せられる“最強ゾーン”。ただし本数が<b>8本と少なめ</b>なので、当たりを引きやすいゾーンとして意識しつつ本数を増やして検証したい。</p>
+      </div>
+      <div class="fcard diff">
+        <div class="tag">🎯 最も安定した本命</div>
+        <h3>45〜60秒 <span style="font-size:15px;color:var(--ink-2)">／ 中央値 101万回</span></h3>
+        <p><b>20本と最多</b>で中央値100万超。TOP10の半分がこの尺で、しっかりした一本のコントが数字を作る<b>チャンネルの主力ゾーン</b>です。</p>
+      </div>
+    </div>
+    <p class="sec-sub" style="margin-top:22px;margin-bottom:0">
+      要注意ゾーン：<b>30〜45秒（中央値29万）が谷</b>。「短尺のテンポ」も「長尺のドラマ」も中途半端になりやすい。20秒台で切るか、45秒以上まで作り込むか、<span class="hl">どちらかに振る</span>のが得策です。20秒未満は維持率（周回）は高いものの、絶対再生数では二山に届きません。
+    </p>
+  </section>
+
+  <!-- 6. Editors -->
+  <section id="editor">
+    <div class="sec-head"><span class="sec-no">06</span><h2>編集者別パフォーマンス</h2></div>
+    <p class="sec-sub">編集者リストのタイトルと6月データを突き合わせ、一致した<b>76本</b>で集計。1再生あたりではなく、担当動画の<b>平均再生数</b>で比較。</p>
+
+    <div class="fcard diff" style="margin-bottom:20px;border-left:3px solid var(--accent)">
+      <div class="tag" style="color:var(--accent)">🏆 6月のトップ編集者（ほぼ同率）</div>
+      <h3>さんななさん & タニグチさん <span style="font-size:15px;color:var(--ink-2)">／ 平均 約182〜183万回</span></h3>
+      <p><b>本数を持ちながら平均も高い二強</b>。<b>さんななさん</b>は6本で平均183万（きのこ派430万・FBIの母357万・私たち別れましょう194万）。<b>タニグチさん</b>は9本で平均182万（自己紹介クラス438万・おやつ質問336万・先生を呼びに317万）。数字はほぼ互角で、<b>タニグチさんの方が本数（9本）で厚い</b>のが特徴です。この二人が6月の主力です。</p>
+    </div>
+
+    <div class="panel" style="margin-bottom:16px">
+      <div style="font-weight:800;font-size:15px;margin-bottom:4px">平均再生数 TOP5 <span style="font-weight:600;font-size:12.5px;color:var(--muted)">（全編集者・ご依頼の並び）</span></div>
+      <div class="rank">
+        <div class="rk"><div class="pos">1</div><div class="body">
+          <div class="title">shiratamaさん</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:100%"></div></div><div class="vv num">259<small>万</small></div></div>
+          <div class="chips"><span class="chip">担当 <b>2本</b></span><span class="chip">起こしてもらえなかった人（515万）が牽引</span></div>
+        </div></div>
+        <div class="rk top"><div class="pos">2</div><div class="body">
+          <div class="title">さんななさん 🏆</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:70.6%"></div></div><div class="vv num">183<small>万</small></div></div>
+          <div class="chips"><span class="chip">担当 <b>6本</b></span><span class="chip">きのこ派（430万）/ FBIの母（357万）</span></div>
+        </div></div>
+        <div class="rk top"><div class="pos">3</div><div class="body">
+          <div class="title">タニグチさん 🏆</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:70.1%"></div></div><div class="vv num">182<small>万</small></div></div>
+          <div class="chips"><span class="chip">担当 <b>9本</b>（多い）</span><span class="chip">自己紹介クラス（438万）ほか</span></div>
+        </div></div>
+        <div class="rk"><div class="pos">4</div><div class="body">
+          <div class="title">Cocoloさん</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:40.9%"></div></div><div class="vv num">106<small>万</small></div></div>
+          <div class="chips"><span class="chip">担当 <b>3本</b></span><span class="chip">この店で一番高いものを（163万）</span></div>
+        </div></div>
+        <div class="rk"><div class="pos">5</div><div class="body">
+          <div class="title">Oshunさん</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:35.5%"></div></div><div class="vv num">92<small>万</small></div></div>
+          <div class="chips"><span class="chip">担当 <b>2本</b></span><span class="chip">もしも豪華歌手と焼肉に行ったら（167万）</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <p class="sec-sub" style="margin-top:0;margin-bottom:16px">
+      ⚠️ 1位の<b>shiratamaさんは担当2本</b>で、515万回の大当たり1本で平均が跳ねています。「安定して数字を出せる編集者」を見るなら、<b>本数3本以上</b>に絞った下のランキングが実態に近いです。
+    </p>
+
+    <div class="panel">
+      <div style="font-weight:800;font-size:15px;margin-bottom:4px">平均再生数 TOP5 <span style="font-weight:600;font-size:12.5px;color:var(--muted)">（担当3本以上・信頼性重視）</span></div>
+      <div class="rank">
+        <div class="rk top"><div class="pos">1</div><div class="body">
+          <div class="title">さんななさん</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:100%"></div></div><div class="vv num">183<small>万</small></div></div>
+          <div class="chips"><span class="chip">担当 <b>6本</b></span><span class="chip">合計 <b>1,097万回</b></span></div>
+        </div></div>
+        <div class="rk top"><div class="pos">2</div><div class="body">
+          <div class="title">タニグチさん</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:99.3%"></div></div><div class="vv num">182<small>万</small></div></div>
+          <div class="chips"><span class="chip">担当 <b>9本</b>（最多級）</span><span class="chip">合計 <b>1,635万回</b></span></div>
+        </div></div>
+        <div class="rk"><div class="pos">3</div><div class="body">
+          <div class="title">Cocoloさん</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:57.9%"></div></div><div class="vv num">106<small>万</small></div></div>
+          <div class="chips"><span class="chip">担当 <b>3本</b></span><span class="chip">合計 <b>318万回</b></span></div>
+        </div></div>
+        <div class="rk"><div class="pos">4</div><div class="body">
+          <div class="title">エスカリエさん</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:43.8%"></div></div><div class="vv num">80<small>万</small></div></div>
+          <div class="chips"><span class="chip">担当 <b>7本</b></span><span class="chip">合計 <b>561万回</b></span></div>
+        </div></div>
+        <div class="rk"><div class="pos">5</div><div class="body">
+          <div class="title">アオヤマさん</div>
+          <div class="barline"><div class="track"><div class="fill" style="width:34.7%"></div></div><div class="vv num">63<small>万</small></div></div>
+          <div class="chips"><span class="chip">担当 <b>12本</b>（最多）</span><span class="chip">合計 <b>762万回</b></span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <p class="sec-sub" style="margin-top:16px;margin-bottom:0">
+      📝 同一人物として合算済み（本人確認済み）：<b>さちさん→さんなな</b>、<b>taku / Taku</b>、<b>OK Creation→OK</b>、<b>shima→嶋田</b>。合算後、<b>OKさんは11本(平均55万)、嶋田さんは4本(平均58万)</b>となり、いずれもTOP5圏外のためランキングの顔ぶれは変わりません。
+    </p>
+  </section>
+
+  <!-- 7. Takeaways -->
+  <section id="action">
+    <div class="sec-head"><span class="sec-no">07</span><h2>まとめ ＆ 来月のアクション</h2></div>
+    <div class="tk">
+      <div class="tkr"><div class="ic">1</div><div><h4>判断は「いいね数」で最速チェック</h4><p>公開直後、再生数がまだ動く前でも<b>いいねの伸び</b>で当たりかどうかがほぼ読める（相関0.96）。ダッシュボードで最初に見る数字にする。</p></div></div>
+      <div class="tkr"><div class="ic">2</div><div><h4>本当に伸びる動画は「登録率」で見抜く</h4><p>TOP10は登録率が<b>1.82倍</b>。単に笑わせるだけでなく「次も見たい」と思わせた動画がファンを増やしている。伸びた動画の共通点を登録率の高い回（おやつ質問 / 家賃滞納 / FBIの母）から抽出したい。</p></div></div>
+      <div class="tkr"><div class="ic">3</div><div><h4>視聴維持率“だけ”で判断しない</h4><p>維持率100%超は短尺の周回であって伸びの証明ではない（伸びとの相関はほぼ0）。維持率は「短尺の設計品質」の目安として使い、再生数の指標とは切り離す。</p></div></div>
+      <div class="tkr"><div class="ic">4</div><div><h4>尺は 20〜30秒 か 45〜60秒 の二択に寄せる</h4><p>30〜45秒の“谷”を避ける。テンポ勝負なら20秒台、コント勝負なら45〜60秒。特に手薄な<b>20〜30秒を意図的に増やして</b>検証すると伸びしろが大きい。</p></div></div>
+      <div class="tkr"><div class="ic">5</div><div><h4>主力は さんなな & タニグチ の二人</h4><p>平均183万（6本）と182万（9本）でほぼ互角の二強。<b>本数を厚く任せられるのはタニグチさん、当たり率で並ぶのがさんななさん</b>。伸びやすい案件を優先的に回し、二人の制作フローを他の編集者へ横展開したい。Cocoloさんも平均106万で次点。</p></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>だいちマン</b> ／ 2026年6月 分析レポート ・ データ出典: YouTube アナリティクス（2026/06/01–07/01）</p>
+    <p>相関はスピアマン順位相関。再生100回以上の76本を分析対象（7月公開2本・旧動画3本は除外）。実数指標（いいね・登録・共有・コメント）は再生数と連動して増えるため相関が高く出る点に留意。尺の20〜30秒帯は本数が少なく（n=8）参考値。</p>
+    <p>編集者分析は共有スプレッドシートのタイトルと6月データを突き合わせて一致した76本で集計（6月データに無いタイトルは除外）。平均は担当動画の再生回数の単純平均。本数が1〜2本の編集者は平均が振れやすいため、担当3本以上のランキングを併記。同一人物の合算：さちさん→さんなな、taku／Taku、OK Creation→OK、shima→嶋田。</p>
+  </footer>
+
+</div>
+</div>
